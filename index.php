@@ -36,10 +36,10 @@
           <div class="card-body">
             <form action="./home.php" method="post">
               <div class="form-group">
-                <input type="email" class="form-control" placeholder="E-mail">
+                <input type="email" class="form-control" placeholder="E-mail" name="email" id="email">
               </div>
               <div class="form-group">
-                <input type="password" class="form-control" placeholder="Senha">
+                <input type="password" class="form-control" placeholder="Senha" name="senha" id="senha">
               </div>
               <button class="btn btn-lg btn-info btn-block" type="submit">Entrar</button>
             </form>
