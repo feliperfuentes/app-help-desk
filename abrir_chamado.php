@@ -25,6 +25,14 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login
     width: 100%;
     margin: 0 auto;
   }
+
+  .btn-sair {
+    color: white;
+  }
+
+  .btn-sair:hover {
+    color: #e7e7e7;
+  }
   </style>
 </head>
 
@@ -35,6 +43,7 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login
       <img src="logo.png" width="30" height="30" class="d-inline-block align-top" alt="">
       App Help Desk
     </a>
+    <a class="btn-sair" href="./logout.php">Sair</a>
   </nav>
 
   <div class="container">
