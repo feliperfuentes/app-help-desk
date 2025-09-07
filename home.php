@@ -1,3 +1,17 @@
+<?php
+
+session_start();
+
+echo '<pre>';
+print_r($_SESSION);
+echo '</pre>';
+
+if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login']) {
+  header("Location: " . "./index.php?acesso=negado");
+}
+
+?>
+
 <html>
 
 <head>
@@ -36,10 +50,11 @@
           <div class="card-body">
             <div class="row">
               <div class="col-6 d-flex justify-content-center">
-                <img src="formulario_abrir_chamado.png" width="70" height="70">
+                <a href="./abrir_chamado.php"><img src="formulario_abrir_chamado.png" width="70" height="70"></a>
               </div>
               <div class="col-6 d-flex justify-content-center">
-                <img src="formulario_consultar_chamado.png" width="70" height="70">
+                <a href="./consultar_chamado.php"><img src="formulario_consultar_chamado.png" width="70"
+                    height="70"></a>
               </div>
             </div>
           </div>

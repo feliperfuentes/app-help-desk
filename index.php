@@ -1,3 +1,9 @@
+<?php
+
+session_start();
+
+?>
+
 <html>
 
 <head>
@@ -13,6 +19,13 @@
     width: 350px;
     margin: 0 auto;
   }
+
+  .text-acesso {
+    width: 100%;
+    padding-top: 30px;
+    display: inline-block;
+    text-align: center;
+  }
   </style>
 </head>
 
@@ -26,6 +39,14 @@
   </nav>
 
   <div class="container">
+    <?php
+    if (isset($_GET['acesso']) && !empty($_GET['acesso'])) {
+      echo '
+        <span class="text-danger text-acesso">Faça Login para acessar o sistema.</span>
+      ';
+    }
+    ?>
+
     <div class="row">
 
       <div class="card-login">
@@ -34,13 +55,20 @@
             Login
           </div>
           <div class="card-body">
-            <form action="./home.php" method="post">
+            <form action="./login.php" method="post">
               <div class="form-group">
                 <input type="email" class="form-control" placeholder="E-mail" name="email" id="email">
               </div>
               <div class="form-group">
                 <input type="password" class="form-control" placeholder="Senha" name="senha" id="senha">
               </div>
+              <?php
+              if (isset($_GET['login']) && !empty($_GET['login'])) {
+                echo '
+                  <span class="text-danger">E-mail ou Senha inválidos!</span>
+                ';
+              }
+              ?>
               <button class="btn btn-lg btn-info btn-block" type="submit">Entrar</button>
             </form>
           </div>
