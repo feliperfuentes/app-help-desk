@@ -1,0 +1,3 @@
+Internet fraca|||Rede|||Estou com problemas na minha rede|||2|||user
+Mouse com duplo clique|||Hardware|||Mouse Logitech com duplo clique. Como aciono a garantia?|||1|||admin
+Word travando|||Software|||O Word está travando em minha máquina. Tenho que fechar e abrir de novo.|||3|||user
