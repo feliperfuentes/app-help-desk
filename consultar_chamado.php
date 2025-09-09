@@ -1,5 +1,7 @@
 <?php
+
 session_start();
+$chamados = [];
 
 echo '<pre>';
 print_r($_SESSION);
@@ -8,6 +10,38 @@ echo '</pre>';
 if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login']) {
   header("Location: " . "./index.php?acesso=negado");
 }
+
+$db_chamados = fopen('./chamados.txt', 'r');
+
+if (!$db_chamados) {
+  echo 'Nenhum chamado cadastrado';
+} else {
+  while (!feof($db_chamados)) {
+    $linha = fgets($db_chamados);
+    $chamados[] = explode('|||', $linha);
+  }
+  array_pop($chamados);
+  fclose($db_chamados);
+}
+
+/* echo '<pre>';
+print_r($chamados);
+echo '</pre>'; */
+
+foreach ($chamados as $chamado) {
+  if ($_SESSION['usuario']['permissao'] === 'admin') {
+    echo '<pre>';
+    print_r($chamado);
+    echo '</pre>';
+  } else {
+    if ($_SESSION['usuario']['id'] == $chamado[3]) {
+      echo '<pre>';
+      print_r($chamado);
+      echo '</pre>';
+    }
+  }
+}
+
 ?>
 
 <html>
@@ -62,18 +96,16 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login
                 <h5 class="card-title">Título do chamado...</h5>
                 <h6 class="card-subtitle mb-2 text-muted">Categoria</h6>
                 <p class="card-text">Descrição do chamado...</p>
-
               </div>
             </div>
 
-            <div class="card mb-3 bg-light">
+            <!-- <div class="card mb-3 bg-light">
               <div class="card-body">
                 <h5 class="card-title">Título do chamado...</h5>
                 <h6 class="card-subtitle mb-2 text-muted">Categoria</h6>
                 <p class="card-text">Descrição do chamado...</p>
-
               </div>
-            </div>
+            </div> -->
 
             <div class="row mt-5">
               <div class="col-6">
