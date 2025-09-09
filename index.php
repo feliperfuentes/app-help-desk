@@ -67,13 +67,11 @@ if (isset($_SESSION['login']) && $_SESSION['login']) {
               <div class="form-group">
                 <input type="password" class="form-control" placeholder="Senha" name="senha" id="senha">
               </div>
-              <?php
-              if (isset($_GET['login']) && !empty($_GET['login'])) {
-                echo '
-                  <span class="text-danger">E-mail ou Senha inválidos!</span>
-                ';
-              }
-              ?>
+
+              <?php if (isset($_GET['login']) && $_GET['login'] == 'invalido') { ?>
+              <span class="text-danger">E-mail ou Senha inválidos!</span>
+              <?php } ?>
+
               <button class="btn btn-lg btn-info btn-block" type="submit">Entrar</button>
             </form>
           </div>
