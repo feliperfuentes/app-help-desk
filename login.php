@@ -11,6 +11,7 @@ $db_usuarios = [
 
 if (empty($_POST['email']) || empty($_POST['senha'])) {
   header("Location: " . "./index.php?login=invalido");
+  exit;
 } else {
   foreach ($db_usuarios as $usuario) {
     if ($usuario['email'] == $_POST['email'] && $usuario['senha'] == $_POST['senha']) {

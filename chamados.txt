@@ -1,3 +1,6 @@
-Internet fraca|||Rede|||Estou com problemas na minha rede|||2|||user
-Mouse com duplo clique|||Hardware|||Mouse Logitech com duplo clique. Como aciono a garantia?|||1|||admin
-Word travando|||Software|||O Word está travando em minha máquina. Tenho que fechar e abrir de novo.|||3|||user
+dssad|||Impressora|||saDsad|||2|||user
+Não imprime|||Impressora|||Não está imprimindo|||1|||admin
+Internet fraca|||Rede|||A internet está fraca, quase travando|||1|||admin
+Word travando|||Software|||Word trava o tempo todo|||2|||user
+Mouse com duplo clique|||Hardware|||Clico uma e o mouse computa isso duas vezes|||1|||admin
+Scanner com problema|||Impressora|||Meu scanner não está funcionando|||3|||user

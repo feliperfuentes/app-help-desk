@@ -3,12 +3,9 @@
 session_start();
 $chamados = [];
 
-echo '<pre>';
-print_r($_SESSION);
-echo '</pre>';
-
 if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login']) {
   header("Location: " . "./index.php?acesso=negado");
+  exit;
 }
 
 $db_chamados = fopen('./chamados.txt', 'r');
@@ -22,24 +19,6 @@ if (!$db_chamados) {
   }
   array_pop($chamados);
   fclose($db_chamados);
-}
-
-/* echo '<pre>';
-print_r($chamados);
-echo '</pre>'; */
-
-foreach ($chamados as $chamado) {
-  if ($_SESSION['usuario']['permissao'] === 'admin') {
-    echo '<pre>';
-    print_r($chamado);
-    echo '</pre>';
-  } else {
-    if ($_SESSION['usuario']['id'] == $chamado[3]) {
-      echo '<pre>';
-      print_r($chamado);
-      echo '</pre>';
-    }
-  }
 }
 
 ?>
@@ -91,21 +70,33 @@ foreach ($chamados as $chamado) {
 
           <div class="card-body">
 
-            <div class="card mb-3 bg-light">
-              <div class="card-body">
-                <h5 class="card-title">Título do chamado...</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Categoria</h6>
-                <p class="card-text">Descrição do chamado...</p>
-              </div>
-            </div>
-
-            <!-- <div class="card mb-3 bg-light">
-              <div class="card-body">
-                <h5 class="card-title">Título do chamado...</h5>
-                <h6 class="card-subtitle mb-2 text-muted">Categoria</h6>
-                <p class="card-text">Descrição do chamado...</p>
-              </div>
-            </div> -->
+            <?php
+            foreach ($chamados as $chamado):
+              if ($_SESSION['usuario']['permissao'] === 'admin') {
+                echo ("
+                  <div class='card mb-3 bg-light'>
+                    <div class='card-body'>
+                      <h5 class='card-title'>{$chamado[0]}</h5>
+                      <h6 class='card-subtitle mb-2 text-muted'>{$chamado[1]}</h6>
+                      <p class='card-text'>{$chamado[2]}</p>
+                    </div>
+                  </div>
+                ");
+              } else {
+                if ($_SESSION['usuario']['id'] == $chamado[3]) {
+                  echo ("
+                  <div class='card mb-3 bg-light'>
+                    <div class='card-body'>
+                      <h5 class='card-title'>{$chamado[0]}</h5>
+                      <h6 class='card-subtitle mb-2 text-muted'>{$chamado[1]}</h6>
+                      <p class='card-text'>{$chamado[2]}</p>
+                    </div>
+                  </div>
+                ");
+                }
+              }
+            endforeach;
+            ?>
 
             <div class="row mt-5">
               <div class="col-6">

@@ -13,3 +13,6 @@ if (!isset($_POST) || empty($_POST['titulo']) || empty($_POST['categoria']) || e
   fwrite($db_chamados, $chamado . PHP_EOL);
   fclose($db_chamados);
 }
+
+header("Location: " . "./consultar_chamado.php");
+exit;

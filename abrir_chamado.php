@@ -1,12 +1,9 @@
 <?php
 session_start();
 
-echo '<pre>';
-print_r($_SESSION);
-echo '</pre>';
-
 if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login']) {
   header("Location: " . "./index.php?acesso=negado");
+  exit;
 }
 ?>
 
