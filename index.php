@@ -44,13 +44,10 @@ if (isset($_SESSION['login']) && $_SESSION['login']) {
   </nav>
 
   <div class="container">
-    <?php
-    if (isset($_GET['acesso']) && !empty($_GET['acesso'])) {
-      echo '
-        <span class="text-danger text-acesso">Faça Login para acessar o sistema.</span>
-      ';
-    }
-    ?>
+
+    <?php if (isset($_GET['acesso']) && $_GET['acesso'] == 'negado') { ?>
+    <span class="text-danger text-acesso">Faça Login para acessar o sistema.</span>
+    <?php } ?>
 
     <div class="row">
 
