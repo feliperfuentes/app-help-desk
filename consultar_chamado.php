@@ -33,19 +33,19 @@ if (!$db_chamados) {
     integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
   <style>
-  .card-consultar-chamado {
-    padding: 30px 0 0 0;
-    width: 100%;
-    margin: 0 auto;
-  }
+    .card-consultar-chamado {
+      padding: 30px 0 0 0;
+      width: 100%;
+      margin: 0 auto;
+    }
 
-  .btn-sair {
-    color: white;
-  }
+    .btn-sair {
+      color: white;
+    }
 
-  .btn-sair:hover {
-    color: #e7e7e7;
-  }
+    .btn-sair:hover {
+      color: #e7e7e7;
+    }
   </style>
 </head>
 
@@ -70,33 +70,27 @@ if (!$db_chamados) {
 
           <div class="card-body">
 
-            <?php
-            foreach ($chamados as $chamado):
-              if ($_SESSION['usuario']['permissao'] === 'admin') {
-                echo ("
+            <?php foreach ($chamados as $chamado) { ?>
+              <?php if ($_SESSION['usuario']['permissao'] === 'admin') { ?>
+                <div class='card mb-3 bg-light'>
+                  <div class='card-body'>
+                    <h5 class='card-title'><?= $chamado[0] ?></h5>
+                    <h6 class='card-subtitle mb-2 text-muted'><?= $chamado[1] ?></h6>
+                    <p class='card-text'><?= $chamado[2] ?></p>
+                  </div>
+                </div>
+              <?php } else { ?>
+                <?php if ($_SESSION['usuario']['id'] == $chamado[3]) { ?>
                   <div class='card mb-3 bg-light'>
                     <div class='card-body'>
-                      <h5 class='card-title'>{$chamado[0]}</h5>
-                      <h6 class='card-subtitle mb-2 text-muted'>{$chamado[1]}</h6>
-                      <p class='card-text'>{$chamado[2]}</p>
+                      <h5 class='card-title'><?= $chamado[0] ?></h5>
+                      <h6 class='card-subtitle mb-2 text-muted'><?= $chamado[1] ?></h6>
+                      <p class='card-text'><?= $chamado[2] ?></p>
                     </div>
                   </div>
-                ");
-              } else {
-                if ($_SESSION['usuario']['id'] == $chamado[3]) {
-                  echo ("
-                  <div class='card mb-3 bg-light'>
-                    <div class='card-body'>
-                      <h5 class='card-title'>{$chamado[0]}</h5>
-                      <h6 class='card-subtitle mb-2 text-muted'>{$chamado[1]}</h6>
-                      <p class='card-text'>{$chamado[2]}</p>
-                    </div>
-                  </div>
-                ");
-                }
-              }
-            endforeach;
-            ?>
+                <?php } ?>
+              <?php } ?>
+            <?php } ?>
 
             <div class="row mt-5">
               <div class="col-6">
