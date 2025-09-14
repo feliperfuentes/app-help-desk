@@ -1,12 +1,6 @@
 <?php
 
-session_start();
-$chamados = [];
-
-if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login']) {
-  header("Location: " . "./index.php?acesso=negado");
-  exit;
-}
+require_once './validador_acesso.php';
 
 $db_chamados = fopen('./chamados.txt', 'r');
 

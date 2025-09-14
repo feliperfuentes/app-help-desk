@@ -1,11 +1,4 @@
-<?php
-session_start();
-
-if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login']) {
-  header("Location: " . "./index.php?acesso=negado");
-  exit;
-}
-?>
+<?php require_once './validador_acesso.php' ?>
 
 <html>
 
@@ -17,19 +10,19 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login']) || !$_SESSION['login
     integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
   <style>
-  .card-abrir-chamado {
-    padding: 30px 0 0 0;
-    width: 100%;
-    margin: 0 auto;
-  }
+    .card-abrir-chamado {
+      padding: 30px 0 0 0;
+      width: 100%;
+      margin: 0 auto;
+    }
 
-  .btn-sair {
-    color: white;
-  }
+    .btn-sair {
+      color: white;
+    }
 
-  .btn-sair:hover {
-    color: #e7e7e7;
-  }
+    .btn-sair:hover {
+      color: #e7e7e7;
+    }
   </style>
 </head>
 
