@@ -1,6 +1,4 @@
-dssad|||Impressora|||saDsad|||2|||user
-Não imprime|||Impressora|||Não está imprimindo|||1|||admin
-Internet fraca|||Rede|||A internet está fraca, quase travando|||1|||admin
-Word travando|||Software|||Word trava o tempo todo|||2|||user
-Mouse com duplo clique|||Hardware|||Clico uma e o mouse computa isso duas vezes|||1|||admin
-Scanner com problema|||Impressora|||Meu scanner não está funcionando|||3|||user
+Telefone sem linha|||Rede|||Meu telefone está sem linha|||3|||user
+Impressora não funciona|||Impressora|||Minha impressora não está puxando as folhas|||3|||user
+Não imprime|||Hardware|||kjhkjh|||3|||user
+Internet fraca|||Rede|||bla bla bla|||3|||user

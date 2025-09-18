@@ -3,7 +3,8 @@
 session_start();
 
 if (!isset($_POST) || empty($_POST['titulo']) || empty($_POST['categoria']) || empty($_POST['descricao'])) {
-  echo 'Faltando ítens';
+  header("Location: " . "./abrir_chamado.php?erro=campoChamado");
+  exit;
 } else {
   $_POST[] = $_SESSION['usuario']['id'];
   $_POST[] = $_SESSION['usuario']['permissao'];
@@ -12,7 +13,6 @@ if (!isset($_POST) || empty($_POST['titulo']) || empty($_POST['categoria']) || e
   $db_chamados = fopen("chamados.txt", "a");
   fwrite($db_chamados, $chamado . PHP_EOL);
   fclose($db_chamados);
+  header("Location: " . "./consultar_chamado.php");
+  exit;
 }
-
-header("Location: " . "./consultar_chamado.php");
-exit;

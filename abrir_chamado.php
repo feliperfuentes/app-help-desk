@@ -23,6 +23,13 @@
     .btn-sair:hover {
       color: #e7e7e7;
     }
+
+    .text-campoChamado {
+      width: 100%;
+      padding-top: 30px;
+      display: inline-block;
+      text-align: center;
+    }
   </style>
 </head>
 
@@ -37,6 +44,11 @@
   </nav>
 
   <div class="container">
+
+    <?php if (isset($_GET['erro']) && $_GET['erro'] == 'campoChamado') { ?>
+      <span class="text-danger text-campoChamado">Preencha todos os campos para abrir um chamado.</span>
+    <?php } ?>
+
     <div class="row">
 
       <div class="card-abrir-chamado">
