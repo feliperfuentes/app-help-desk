@@ -2,17 +2,19 @@
 
 require_once './validador_acesso.php';
 
-$db_chamados = fopen('./chamados.txt', 'r');
+if (file_exists('./chamados.txt')) {
+  $db_chamados = fopen('./chamados.txt', 'r');
 
-if (!$db_chamados) {
-  echo 'Nenhum chamado cadastrado';
-} else {
-  while (!feof($db_chamados)) {
-    $linha = fgets($db_chamados);
-    $chamados[] = explode('|||', $linha);
+  if (!$db_chamados) {
+    echo 'Nenhum chamado cadastrado';
+  } else {
+    while (!feof($db_chamados)) {
+      $linha = fgets($db_chamados);
+      $chamados[] = explode('|||', $linha);
+    }
+    array_pop($chamados);
+    fclose($db_chamados);
   }
-  array_pop($chamados);
-  fclose($db_chamados);
 }
 
 ?>
@@ -64,17 +66,9 @@ if (!$db_chamados) {
 
           <div class="card-body">
 
-            <?php foreach ($chamados as $chamado) { ?>
-              <?php if ($_SESSION['usuario']['permissao'] === 'admin') { ?>
-                <div class='card mb-3 bg-light'>
-                  <div class='card-body'>
-                    <h5 class='card-title'><?= $chamado[0] ?></h5>
-                    <h6 class='card-subtitle mb-2 text-muted'><?= $chamado[1] ?></h6>
-                    <p class='card-text'><?= $chamado[2] ?></p>
-                  </div>
-                </div>
-              <?php } else { ?>
-                <?php if ($_SESSION['usuario']['id'] == $chamado[3]) { ?>
+            <?php if (isset($chamados)) { ?>
+              <?php foreach ($chamados as $chamado) { ?>
+                <?php if ($_SESSION['usuario']['permissao'] === 'admin') { ?>
                   <div class='card mb-3 bg-light'>
                     <div class='card-body'>
                       <h5 class='card-title'><?= $chamado[0] ?></h5>
@@ -82,6 +76,16 @@ if (!$db_chamados) {
                       <p class='card-text'><?= $chamado[2] ?></p>
                     </div>
                   </div>
+                <?php } else { ?>
+                  <?php if ($_SESSION['usuario']['id'] == $chamado[3]) { ?>
+                    <div class='card mb-3 bg-light'>
+                      <div class='card-body'>
+                        <h5 class='card-title'><?= $chamado[0] ?></h5>
+                        <h6 class='card-subtitle mb-2 text-muted'><?= $chamado[1] ?></h6>
+                        <p class='card-text'><?= $chamado[2] ?></p>
+                      </div>
+                    </div>
+                  <?php } ?>
                 <?php } ?>
               <?php } ?>
             <?php } ?>

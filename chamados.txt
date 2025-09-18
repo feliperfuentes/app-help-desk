@@ -1,4 +1,3 @@
-Telefone sem linha|||Rede|||Meu telefone está sem linha|||3|||user
-Impressora não funciona|||Impressora|||Minha impressora não está puxando as folhas|||3|||user
-Não imprime|||Hardware|||kjhkjh|||3|||user
-Internet fraca|||Rede|||bla bla bla|||3|||user
+Não imprime|||Impressora|||Minha impressora não está imprimindo|||1|||admin
+Chamado do Maylow|||Software|||Meu Windows não está logando|||2|||user
+Chamado de Vera|||Rede|||Estou sem internet no celular|||3|||user
