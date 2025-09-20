@@ -1,7 +1,6 @@
 <?php
 
 session_start();
-$_SESSION = array();
 
 $db_usuarios = [
   ['id' => 1, 'email' => 'feliperfuentes@gmail.com', 'senha' => 123, 'permissao' => 'admin'],
