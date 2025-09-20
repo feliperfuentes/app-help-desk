@@ -5,16 +5,21 @@ require_once './validador_acesso.php';
 if (file_exists('./chamados.txt')) {
   $db_chamados = fopen('./chamados.txt', 'r');
 
-  if (!$db_chamados) {
-    echo 'Nenhum chamado cadastrado';
-  } else {
-    while (!feof($db_chamados)) {
-      $linha = fgets($db_chamados);
-      $chamados[] = explode('|||', $linha);
+  while (!feof($db_chamados)) {
+    $linha = fgets($db_chamados);
+    if ($_SESSION['usuario']['permissao'] === 'admin') {
+      if ($linha != '') {
+        $chamados[] = explode('|||', $linha);
+      }
+    } else if ($linha != '') {
+      $chamado_temp = explode('|||', $linha);
+      if ($_SESSION['usuario']['id'] == $chamado_temp[3]) {
+        $chamados[] = $chamado_temp;
+      }
     }
-    array_pop($chamados);
-    fclose($db_chamados);
   }
+  $chamado_temp = '';
+  fclose($db_chamados);
 }
 
 ?>
@@ -29,19 +34,19 @@ if (file_exists('./chamados.txt')) {
     integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
   <style>
-    .card-consultar-chamado {
-      padding: 30px 0 0 0;
-      width: 100%;
-      margin: 0 auto;
-    }
+  .card-consultar-chamado {
+    padding: 30px 0 0 0;
+    width: 100%;
+    margin: 0 auto;
+  }
 
-    .btn-sair {
-      color: white;
-    }
+  .btn-sair {
+    color: white;
+  }
 
-    .btn-sair:hover {
-      color: #e7e7e7;
-    }
+  .btn-sair:hover {
+    color: #e7e7e7;
+  }
   </style>
 </head>
 
@@ -67,27 +72,15 @@ if (file_exists('./chamados.txt')) {
           <div class="card-body">
 
             <?php if (isset($chamados)) { ?>
-              <?php foreach ($chamados as $chamado) { ?>
-                <?php if ($_SESSION['usuario']['permissao'] === 'admin') { ?>
-                  <div class='card mb-3 bg-light'>
-                    <div class='card-body'>
-                      <h5 class='card-title'><?= $chamado[0] ?></h5>
-                      <h6 class='card-subtitle mb-2 text-muted'><?= $chamado[1] ?></h6>
-                      <p class='card-text'><?= $chamado[2] ?></p>
-                    </div>
-                  </div>
-                <?php } else { ?>
-                  <?php if ($_SESSION['usuario']['id'] == $chamado[3]) { ?>
-                    <div class='card mb-3 bg-light'>
-                      <div class='card-body'>
-                        <h5 class='card-title'><?= $chamado[0] ?></h5>
-                        <h6 class='card-subtitle mb-2 text-muted'><?= $chamado[1] ?></h6>
-                        <p class='card-text'><?= $chamado[2] ?></p>
-                      </div>
-                    </div>
-                  <?php } ?>
-                <?php } ?>
-              <?php } ?>
+            <?php foreach ($chamados as $chamado) { ?>
+            <div class='card mb-3 bg-light'>
+              <div class='card-body'>
+                <h5 class='card-title'><?= $chamado[0] ?></h5>
+                <h6 class='card-subtitle mb-2 text-muted'><?= $chamado[1] ?></h6>
+                <p class='card-text'><?= $chamado[2] ?></p>
+              </div>
+            </div>
+            <?php } ?>
             <?php } ?>
 
             <div class="row mt-5">
