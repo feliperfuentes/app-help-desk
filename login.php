@@ -3,9 +3,9 @@
 session_start();
 
 $db_usuarios = [
-  ['id' => 1, 'email' => 'feliperfuentes@gmail.com', 'senha' => 123, 'permissao' => 'admin'],
-  ['id' => 2, 'email' => 'maylowrolim@g1.com.br', 'senha' => 'queijo', 'permissao' => 'user'],
-  ['id' => 3, 'email' => 'verafuentes@hotmail.com', 'senha' => 111, 'permissao' => 'user']
+  ['id' => 1, 'email' => 'adm@teste.com.br', 'senha' => 123, 'permissao' => 'admin'],
+  ['id' => 2, 'email' => 'maylow@teste.com.br', 'senha' => 'queijo', 'permissao' => 'user'],
+  ['id' => 3, 'email' => 'vera@teste.com.br', 'senha' => 111, 'permissao' => 'user']
 ];
 
 if (empty($_POST['email']) || empty($_POST['senha'])) {

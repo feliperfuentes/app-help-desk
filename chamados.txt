@@ -1,3 +1,3 @@
-Chamado do Maylow|||Impressora|||Impressora do Maylow não imprime|||2|||user
-Chamado de Felipe (admin)|||Rede|||Internet do Felipe não conecta|||1|||admin
-Chamado de Vera|||Software|||Sistema da Vera não atualiza|||3|||user
+Chamado de ADM|||Impressora|||A impressora do ADM não está imprimindo|||1|||admin
+Chamado de Maylow|||Rede|||A internet do Maylow fica caindo toda hora|||2|||user
+Chamado de Vera|||Software|||O sistema da Vera não está atualizando|||3|||user
